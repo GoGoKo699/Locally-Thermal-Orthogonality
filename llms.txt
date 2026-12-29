@@ -1,0 +1,16 @@
+# How quickly can locally thermal spins become orthogonal?
+
+> In a uniform field, the shortest orthogonalization time for pure n-spin states with all k-spin marginals maximally mixed scales as √(k/n) for 2 ≤ k ≤ cn and small fixed c.
+
+Start with [the physical question and operating limits](README.md). Use the following sources in order for the model, proof and scope.
+
+1. [Local thermality in a uniform field](science/field.md)
+2. [A zero-free interval from matched moments](science/proof.md)
+3. [Choosing a support without low-frequency aliases](science/code.md)
+4. [Positive weights and pure amplitudes](science/lift.md)
+
+- [Study the argument](learning/README.md) through the source bridge and 30 milestones.
+- [Check attribution](references/RELATED_WORK.md) for inherited techniques and the distinction from earlier work.
+- [Reproduce finite cases](verification/check.py) with the command in README.md. The test enumerates 32 words, the three-spin marginals and a failing four-spin marginal. It checks magnetizations ±4 and distance 8 independently of the asymptotic argument.
+
+Reproduction instructions — verification/README.md
