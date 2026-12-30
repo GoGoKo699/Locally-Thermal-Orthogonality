@@ -6,6 +6,18 @@ Michael A. Nielsen and Isaac L. Chuang, [*Quantum Computation and Quantum Inform
 
 Sections 2.1.3 and 2.2.2 turn a product of Z eigenvectors into a single energy label S. Section 2.4.3 gives the partial trace. In that formula a local coherence survives only when two strings agree on the discarded sites. Apply this to the 16-site example before passing to the code. The new ingredient beyond the partial trace is a positive choice of probabilities that annihilates one oscillatory test without changing local observations.
 
+## From a return zero to a readable bit
+
+Read [the clock construction](../science/clock.md) after the 16-site example. The new question fixes a time t and asks how well we can tell the starting state from its first orthogonal image after both pass through the same noise.
+
+**Try a second set of 32 words.** On the 16 sites indexed by two binary pairs i and j, add every affine function to i₁j₁ + i₂j₂ modulo two. Now repeat with i₂j₂ alone. The first family has equal counts at magnetizations ±4. The second has 24 zeros and four words at each of ±8. At t = π/6 their return amplitudes are −1/2 and 5/8. Giving the first family probability 5/9 and the second 4/9 makes the combined return zero. Use square roots of the individual word probabilities as amplitudes. The nearest words across the two families differ on four sites, so even a pair cannot see their coherence.
+
+**Follow the bit through the channel.** John Watrous, [*The Theory of Quantum Information*](https://cs.uwaterloo.ca/~watrous/TQI/), Cambridge University Press, 2018, gives the tools. Section 2.1.3 explains reductions. Check a pair in the clock, a pair in the X array and a pair straddling the two blocks. Section 2.2 describes channels. For each spin, depolarization keeps a fraction r of the Bloch vector. The clock fixes the first zero. We can discard it at readout and use the other m spins.
+
+**What does the measurement preserve?** In the frame halfway between the two orientations, a noisy word has mean aligned X score r√m cos t and mean transverse Y score ±r√m sin t, each normalized by √m. Measuring each X individually loses the sign. Instead the receiver projects onto a unique coarse match and tests the aligned Y sign within that branch, guessing on failure or a tie. Section 2.3 lets us describe the entire procedure by two effects. Only the bit leaves the receiver.
+
+In §3.1.1, Theorem 3.4 gives the best fair-bit success as 1/2 + ‖ρ₀ − ρ₁‖₁/4 for the two noisy states. At zero polarization they coincide. At full polarization orthogonality makes the trace norm two. The clock and array explain how to retain information between those extremes.
+
 ## Thirty milestones
 
 The field and local observations fix the moment problem. More steps are needed for the simultaneous classical and quantum requirements. The first 11 build the background. The remaining 19 develop the argument. Read each step after the one above it. The links give the derivations and any additional dependencies.
@@ -30,7 +42,7 @@ The field and local observations fix the moment problem. More steps are needed f
 
 **M09 · Which distance controls moments?** Use dual characters to recognize classical uniformity. [Local thermality in a uniform field](../science/field.md)
 
-**M10 · How can these tests coexist?** Check the affine family on 16 sites. [Local thermality in a uniform field](../science/field.md)
+**M10 · How can these tests coexist?** Check the affine family on 16 sites and compare [the two quadratic families](../science/clock.md). [Local thermality in a uniform field](../science/field.md)
 
 **M11 · What remains adjustable?** Separate low-degree expectations from the full return amplitude. [Local thermality in a uniform field](../science/field.md)
 
@@ -70,8 +82,8 @@ The field and local observations fix the moment problem. More steps are needed f
 
 **M28 · Why is the sine harmless?** Symmetrize the certificate under complementation. [Positive weights and pure amplitudes](../science/lift.md)
 
-**M29 · How does the distribution become a state?** Take square roots and verify both marginal conditions. [Positive weights and pure amplitudes](../science/lift.md)
+**M29 · How does the distribution become a state?** Take square roots and verify both marginal conditions. Repeat with [unequal family weights](../science/clock.md). [Positive weights and pure amplitudes](../science/lift.md)
 
-**M30 · Which speed limit follows?** Combine the exact zero and forbidden interval at growing k. [Positive weights and pure amplitudes](../science/lift.md)
+**M30 · Which speed limit follows?** Combine the exact zero and forbidden interval at growing k. Contrast this with prescribing t at k = 2 and deriving the [noisy readout limit](https://github.com/GoGoKo699/Locally-Thermal-Memory/blob/b93e93856637448f91aec46245b1587ffcbe7ac3/science/orbit.md). [Positive weights and pure amplitudes](../science/lift.md)
 
-[Overview](../README.md) · [Research sources](../references/RELATED_WORK.md) · [Finite checks](../verification/check.py)
+[Overview](../README.md) · [Research sources](../references/RELATED_WORK.md) · [Finite checks](../verification/README.md)

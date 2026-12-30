@@ -9,6 +9,8 @@ Start with [the physical question and operating limits](README.md). Use the foll
 3. [Choosing a support without low-frequency aliases](science/code.md)
 4. [Positive weights and pure amplitudes](science/lift.md)
 
+For the separate fixed-time problem, [the clock and X array](science/clock.md) enforce the first zero while preserving a readable bit. [The optimal readout](https://github.com/GoGoKo699/Locally-Thermal-Memory/blob/b93e93856637448f91aec46245b1587ffcbe7ac3/science/orbit.md) uses one collective measurement and no external record. [Finite clock tests](verification/check_clock.py) check the exact spectra and distances.
+
 - [Study the argument](learning/README.md) through the source bridge and 30 milestones.
 - [Check attribution](references/RELATED_WORK.md) for inherited techniques and the distinction from earlier work.
 - [Reproduce finite cases](verification/check.py) with the command in README.md. The test enumerates 32 words, the three-spin marginals and a failing four-spin marginal. It checks magnetizations ±4 and distance 8 independently of the asymptotic argument.

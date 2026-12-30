@@ -12,6 +12,12 @@ Every admissible state already has energy variance n at k = 2. The extra speed r
 
 The construction is existential. It gives neither an efficient preparation algorithm nor a result for every possible linear fraction k/n. A separate 16-spin example makes the role of purity explicit.
 
+## Can the first orthogonal image store a readable bit?
+
+Fix a pulse time t. Choose a pure state with every pair maximally mixed and encode a fair bit as that state or its first orthogonal image. After independent depolarization of retention r, make one collective measurement. For zₙ = √(2 ln n), r√n − zₙ → x and t zₙ → c > 0, the best success tends to **½ + Φ(x) [Φ(c) − ½]**, where Φ is the standard normal CDF.
+
+[A quadratic clock](science/clock.md) on O(ln n) spins sets the first zero exactly. A parity array on the rest carries the signal. [Locally Thermal Memory](https://github.com/GoGoKo699/Locally-Thermal-Memory/blob/b93e93856637448f91aec46245b1587ffcbe7ac3/science/orbit.md) proves optimality and gives a binary measurement that matches the hidden word coarsely enough to preserve the transverse vote. This fixes the pulse time independently of the storage noise.
+
 ## Read the argument
 
 1. [Local thermality in a uniform field](science/field.md)
@@ -27,9 +33,10 @@ Run [the test program](verification/check.py) from the repository root with Pyth
 
 ~~~sh
 python3 -B verification/check.py
+python3 -B verification/check_clock.py
 ~~~
 
-The test enumerates 32 words, the three-spin marginals and a failing four-spin marginal. It checks magnetizations ±4 and distance 8 independently of the asymptotic argument.
+The [clock check](verification/README.md) tests both quadratic families and the data arrays at lengths 8 through 64. The original test enumerates 32 words, the three-spin marginals and a failing four-spin marginal. It checks magnetizations ±4 and distance 8 independently of the asymptotic argument.
 
 ## Purpose and contact
 
